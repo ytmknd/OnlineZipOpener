@@ -177,7 +177,7 @@ async function extractZip(file, password) {
                         name: filename,
                         size: blob.size,
                         blob: blob,
-                        kind: await sniffKind(blob)
+                        kind: await sniffKind(blob, filename)
                     });
 
                     processed++;

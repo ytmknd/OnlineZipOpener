@@ -450,6 +450,211 @@ main {
     background: #525659;
 }
 
+/* ===== Office 文書ビュアー ===== */
+
+.office-body {
+    flex: 1;
+    overflow: auto;
+    background: #e9ecef;
+    color: #222;
+}
+
+.office-empty {
+    padding: 40px;
+    text-align: center;
+    color: #666;
+}
+
+/* Word: docx-preview の .docx-wrapper（灰色の背景にページを並べる）をそのまま使う */
+.office-docx .docx-wrapper {
+    background: #e9ecef;
+    padding: 24px;
+}
+
+/* Excel */
+.office-sheet {
+    background: white;
+}
+
+.sheet-table {
+    border-collapse: collapse;
+    font-size: 13px;
+    font-family: 'Segoe UI', 'Meiryo', sans-serif;
+}
+
+.sheet-table th,
+.sheet-table td {
+    border: 1px solid #d4d4d4;
+    padding: 2px 6px;
+    height: 22px;
+    white-space: pre-wrap;
+    vertical-align: top;
+    max-width: 32em;
+    overflow-wrap: anywhere;
+}
+
+.sheet-table td.num {
+    text-align: right;
+}
+
+.sheet-table td.err {
+    color: #c00;
+}
+
+.sheet-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #f3f3f3;
+    color: #555;
+    font-weight: normal;
+    text-align: center;
+    min-width: 4em;
+}
+
+.sheet-table tbody th {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: #f3f3f3;
+    color: #555;
+    font-weight: normal;
+    text-align: right;
+    min-width: 3em;
+}
+
+.sheet-table thead th.corner {
+    left: 0;
+    z-index: 3;
+}
+
+.office-tabs {
+    display: flex;
+    gap: 2px;
+    overflow-x: auto;
+    padding: 0 8px;
+    background: #f3f3f3;
+    border-top: 1px solid #d4d4d4;
+}
+
+.office-tab {
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    padding: 6px 14px;
+    font-size: 0.9em;
+    cursor: pointer;
+    white-space: nowrap;
+    color: #444;
+}
+
+.office-tab:hover {
+    background: #e6e6e6;
+}
+
+.office-tab.active {
+    background: white;
+    border-bottom-color: #217346;
+    color: #217346;
+    font-weight: 600;
+}
+
+.office-tab.hidden-sheet {
+    color: #999;
+}
+
+/* PowerPoint（簡易表示） */
+.pptx-deck {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.pptx-slide {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+
+.pptx-slide-no {
+    background: #c43e1c;
+    color: white;
+    padding: 6px 16px;
+    font-size: 0.85em;
+    font-weight: 600;
+}
+
+.pptx-slide-content {
+    padding: 16px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pptx-shape p {
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+
+.pptx-title h3 {
+    font-size: 1.4em;
+    white-space: pre-wrap;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 6px;
+}
+
+.pptx-subtitle p {
+    color: #555;
+    font-size: 1.1em;
+}
+
+.pptx-image {
+    max-width: 100%;
+    max-height: 480px;
+    object-fit: contain;
+    align-self: center;
+    border: 1px solid #eee;
+}
+
+.pptx-table {
+    border-collapse: collapse;
+    font-size: 0.9em;
+}
+
+.pptx-table td {
+    border: 1px solid #ccc;
+    padding: 4px 8px;
+    white-space: pre-wrap;
+    vertical-align: top;
+}
+
+.pptx-note-text {
+    color: #888;
+    font-style: italic;
+    font-size: 0.9em;
+}
+
+.pptx-notes {
+    border-top: 1px solid #eee;
+    padding: 8px 24px 12px;
+    background: #fafafa;
+    font-size: 0.9em;
+}
+
+.pptx-notes summary {
+    cursor: pointer;
+    color: #666;
+}
+
+.pptx-notes div {
+    white-space: pre-wrap;
+    margin-top: 6px;
+}
+
 .viewer-toolbar {
     display: flex;
     flex-wrap: wrap;

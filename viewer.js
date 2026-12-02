@@ -49,10 +49,12 @@ const viewerState = {
 // ---------- 種別判定 ----------
 
 // 先頭バイトを見てテキスト / gzip / バイナリを判定（拡張子には頼らない）
-async function sniffKind(blob) {
+async function sniffKind(blob, name = '') {
     try {
         const head = new Uint8Array(await blob.slice(0, SNIFF_BYTES).arrayBuffer());
-        return classifyBytes(head);
+        // Office 文書（office.js）は拡張子とシグネチャの両方で判定する
+        const office = typeof officeKindOf === 'function' ? officeKindOf(name, head) : null;
+        return office || classifyBytes(head);
     } catch (e) {
         console.warn('種別判定に失敗:', e);
         return 'binary';
@@ -557,6 +559,9 @@ function openFile(index) {
     if (file.kind === 'pdf') {
         openPdfViewer(index);
         return Promise.resolve();
+    }
+    if (file.kind === 'docx' || file.kind === 'sheet' || file.kind === 'pptx') {
+        return openOfficeViewer(index);
     }
     return openViewer(index);
 }

@@ -126,9 +126,26 @@
             </div>
         </div>
 
+        <!-- Office 文書ビュアー (Word / Excel / PowerPoint) -->
+        <div class="viewer-dialog" id="officeDialog" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="officeTitle">
+            <div class="viewer-content">
+                <div class="viewer-header">
+                    <div class="viewer-title-wrap">
+                        <div class="viewer-title" id="officeTitle"></div>
+                        <div class="viewer-meta" id="officeMeta"></div>
+                    </div>
+                    <button class="viewer-header-btn" id="officeDownloadBtn">ダウンロード</button>
+                    <button class="viewer-close" id="officeCloseBtn" title="閉じる (Esc)">✕</button>
+                </div>
+                <div class="office-body" id="officeBody"></div>
+                <div class="office-tabs" id="officeTabs" style="display: none;"></div>
+                <div class="viewer-status" id="officeStatus"></div>
+            </div>
+        </div>
+
         <footer>
             <p>⚠️ このツールはブラウザ上で動作し、ファイルはサーバーにアップロードされません</p>
-            <p class="small-text">ZIP形式対応 | テキスト/ログ・PDF 閲覧 (.gz 対応) | プライバシー保護</p>
+            <p class="small-text">ZIP形式対応 | テキスト/ログ・PDF・Word/Excel/PowerPoint 閲覧 (.gz 対応) | プライバシー保護</p>
         </footer>
     </div>
 
@@ -138,5 +155,7 @@
     <script src="https://cdn.jsdelivr.net/npm/encoding-japanese@2.0.0/encoding.min.js"></script>
     <script src="app.js"></script>
     <script src="viewer.js"></script>
+    <!-- Office 文書ビュアー (ライブラリは lib/ から必要なときだけ読み込む) -->
+    <script src="office.js"></script>
 </body>
 </html>
