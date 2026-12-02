@@ -337,6 +337,270 @@ main {
     transform: scale(1.05);
 }
 
+.file-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-view {
+    background: white;
+    color: #667eea;
+    border: 2px solid #667eea;
+    padding: 6px 18px;
+    border-radius: 6px;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-view:hover {
+    background: #eef0ff;
+    transform: scale(1.05);
+}
+
+/* ===== テキストビュアー ===== */
+
+.viewer-dialog {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+}
+
+.viewer-content {
+    background: white;
+    border-radius: 12px;
+    width: 96vw;
+    height: 92vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.2s ease;
+}
+
+.viewer-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.viewer-title-wrap {
+    flex: 1;
+    min-width: 0;
+}
+
+.viewer-title {
+    font-weight: 600;
+    word-break: break-all;
+}
+
+.viewer-meta {
+    font-size: 0.85em;
+    opacity: 0.9;
+    margin-top: 2px;
+}
+
+.viewer-close {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    font-size: 1.1em;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.viewer-close:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.viewer-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 10px 16px;
+    border-bottom: 1px solid #e9ecef;
+    background: #f8f9fa;
+    font-size: 0.9em;
+}
+
+.viewer-search {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1 1 360px;
+}
+
+.viewer-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 10px;
+    border: 2px solid #e9ecef;
+    border-radius: 6px;
+    font-size: 1em;
+}
+
+.viewer-search input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.viewer-search input.invalid {
+    border-color: #dc3545;
+}
+
+.viewer-count {
+    color: #666;
+    white-space: nowrap;
+    min-width: 8em;
+}
+
+.viewer-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+}
+
+.viewer-options label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.viewer-options select {
+    padding: 4px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.viewer-btn {
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 5px 10px;
+    cursor: pointer;
+    font-size: 0.95em;
+    white-space: nowrap;
+}
+
+.viewer-btn:hover {
+    background: #eef0ff;
+    border-color: #667eea;
+}
+
+.viewer-btn.active {
+    background: #667eea;
+    border-color: #667eea;
+    color: white;
+}
+
+.viewer-body {
+    flex: 1;
+    overflow: auto;
+    position: relative;
+    background: #1e1e1e;
+    color: #d4d4d4;
+    font-family: Consolas, 'Cascadia Mono', 'BIZ UDGothic', 'MS Gothic', Menlo, monospace;
+    font-size: 13px;
+}
+
+.viewer-body:focus {
+    outline: none;
+}
+
+.viewer-spacer {
+    position: relative;
+    min-width: 100%;
+}
+
+.viewer-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    will-change: transform;
+}
+
+/* 仮想スクロールの計算のため、行の高さは viewer.js の LINE_HEIGHT と必ず一致させる */
+.vline {
+    display: flex;
+    height: 20px;
+    line-height: 20px;
+    white-space: pre;
+    overflow: hidden;
+}
+
+.vline:hover {
+    background: #2a2d2e;
+}
+
+.vline.current {
+    background: #3a3d41;
+}
+
+.vline .ln {
+    position: sticky;
+    left: 0;
+    flex-shrink: 0;
+    width: calc(var(--gutter-ch, 3) * 1ch + 20px);
+    padding-right: 10px;
+    text-align: right;
+    color: #858585;
+    background: #252526;
+    border-right: 1px solid #333;
+    user-select: none;
+}
+
+.vline.current .ln {
+    color: #fff;
+}
+
+.vline .lt {
+    padding: 0 12px 0 10px;
+}
+
+.vline mark {
+    background: #623315;
+    color: #fff;
+    outline: 1px solid #a0522d;
+    border-radius: 2px;
+}
+
+.vline.current mark {
+    background: #d18616;
+    color: #000;
+}
+
+.vline .trunc {
+    color: #888;
+    font-style: italic;
+}
+
+.viewer-status {
+    padding: 6px 16px;
+    font-size: 0.85em;
+    color: #666;
+    background: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+    min-height: 1.9em;
+}
+
 footer {
     text-align: center;
     color: white;
@@ -382,7 +646,18 @@ footer p {
         gap: 12px;
     }
 
-    .btn-download {
+    .file-actions {
         width: 100%;
+    }
+
+    .btn-download,
+    .btn-view {
+        flex: 1;
+    }
+
+    .viewer-content {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
     }
 }

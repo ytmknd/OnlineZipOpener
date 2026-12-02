@@ -176,7 +176,8 @@ async function extractZip(file, password) {
                     extractedFiles.push({
                         name: filename,
                         size: blob.size,
-                        blob: blob
+                        blob: blob,
+                        kind: await sniffKind(blob)
                     });
 
                     processed++;
@@ -326,7 +327,10 @@ function createFileItem(file, index) {
                 <div class="file-meta">${fileSize}</div>
             </div>
         </div>
-        <button class="btn-download" onclick="downloadFile(${index})">ダウンロード</button>
+        <div class="file-actions">
+            ${file.kind !== 'binary' ? `<button class="btn-view" onclick="openViewer(${index})">表示</button>` : ''}
+            <button class="btn-download" onclick="downloadFile(${index})">ダウンロード</button>
+        </div>
     `;
     
     return div;
