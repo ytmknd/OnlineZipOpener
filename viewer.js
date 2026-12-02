@@ -61,6 +61,7 @@ async function sniffKind(blob) {
 
 function classifyBytes(head) {
     if (head.length >= 2 && head[0] === 0x1f && head[1] === 0x8b) return 'gzip';
+    if (isPdf(head)) return 'pdf';
     if (head.length === 0) return 'text';
     if (hasUtf16Bom(head)) return 'text';
     let control = 0;
@@ -71,6 +72,17 @@ function classifyBytes(head) {
         if (b < 0x20 && b !== 0x09 && b !== 0x0a && b !== 0x0d && b !== 0x0c && b !== 0x1b) control++;
     }
     return control / head.length > 0.1 ? 'binary' : 'text';
+}
+
+// PDF のシグネチャ "%PDF-" を探す（仕様上、先頭 1024 バイト以内に現れればよい）
+function isPdf(b) {
+    const limit = Math.min(b.length - 5, 1024);
+    for (let i = 0; i <= limit; i++) {
+        if (b[i] === 0x25 && b[i + 1] === 0x50 && b[i + 2] === 0x44 && b[i + 3] === 0x46 && b[i + 4] === 0x2d) {
+            return true;
+        }
+    }
+    return false;
 }
 
 function hasUtf16Bom(b) {
@@ -141,7 +153,7 @@ async function openViewer(index) {
         viewerState.gzipped = file.kind === 'gzip';
         if (viewerState.gzipped) {
             bytes = await gunzip(file.blob);
-            if (classifyBytes(bytes.subarray(0, SNIFF_BYTES)) === 'binary') {
+            if (classifyBytes(bytes.subarray(0, SNIFF_BYTES)) !== 'text') {
                 throw new Error('gzip を展開しましたが、中身はテキストではありません');
             }
         } else {
@@ -519,5 +531,82 @@ document.addEventListener('keydown', (e) => {
     } else if (e.key === 'F3') {
         e.preventDefault();
         moveMatch(e.shiftKey ? -1 : 1);
+    }
+});
+
+
+// =====================================================================
+// PDF ビュアー
+// ブラウザ内蔵の PDF ビューアで、メモリ上の Blob を直接表示する。
+// =====================================================================
+
+const pdfDialog = document.getElementById('pdfDialog');
+const pdfTitle = document.getElementById('pdfTitle');
+const pdfMeta = document.getElementById('pdfMeta');
+const pdfFrame = document.getElementById('pdfFrame');
+const pdfCloseBtn = document.getElementById('pdfCloseBtn');
+const pdfNewTabBtn = document.getElementById('pdfNewTabBtn');
+const pdfDownloadBtn = document.getElementById('pdfDownloadBtn');
+
+let pdfState = { index: -1, url: null };
+
+// ファイル種別に応じたビュアーを開く
+function openFile(index) {
+    const file = extractedFiles[index];
+    if (!file) return;
+    if (file.kind === 'pdf') {
+        openPdfViewer(index);
+        return Promise.resolve();
+    }
+    return openViewer(index);
+}
+
+function openPdfViewer(index) {
+    const file = extractedFiles[index];
+    if (!file) return;
+    releasePdfUrl();
+    // ZIP から取り出した Blob には MIME タイプが無いので付け直す
+    const pdfBlob = new Blob([file.blob], { type: 'application/pdf' });
+    pdfState = { index, url: URL.createObjectURL(pdfBlob) };
+    pdfTitle.textContent = file.name;
+    pdfMeta.textContent = `${formatFileSize(file.size)} ・ PDF`;
+    pdfFrame.src = pdfState.url;
+    pdfDialog.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    pdfCloseBtn.focus();
+}
+
+function closePdfViewer() {
+    pdfDialog.style.display = 'none';
+    document.body.style.overflow = '';
+    pdfFrame.src = 'about:blank';
+    releasePdfUrl();
+}
+
+function releasePdfUrl() {
+    if (pdfState.url) {
+        URL.revokeObjectURL(pdfState.url);
+        pdfState.url = null;
+    }
+}
+
+pdfCloseBtn.addEventListener('click', closePdfViewer);
+
+pdfNewTabBtn.addEventListener('click', () => {
+    if (pdfState.url) window.open(pdfState.url, '_blank', 'noopener');
+});
+
+pdfDownloadBtn.addEventListener('click', () => {
+    if (pdfState.index >= 0) downloadFile(pdfState.index);
+});
+
+pdfDialog.addEventListener('click', (e) => {
+    if (e.target === pdfDialog) closePdfViewer();
+});
+
+document.addEventListener('keydown', (e) => {
+    if (pdfDialog.style.display !== 'none' && e.key === 'Escape') {
+        e.preventDefault();
+        closePdfViewer();
     }
 });

@@ -110,9 +110,25 @@
             </div>
         </div>
 
+        <!-- PDF ビュアー -->
+        <div class="viewer-dialog" id="pdfDialog" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
+            <div class="viewer-content">
+                <div class="viewer-header">
+                    <div class="viewer-title-wrap">
+                        <div class="viewer-title" id="pdfTitle"></div>
+                        <div class="viewer-meta" id="pdfMeta"></div>
+                    </div>
+                    <button class="viewer-header-btn" id="pdfNewTabBtn" title="新しいタブで開く">新しいタブ</button>
+                    <button class="viewer-header-btn" id="pdfDownloadBtn">ダウンロード</button>
+                    <button class="viewer-close" id="pdfCloseBtn" title="閉じる (Esc)">✕</button>
+                </div>
+                <iframe class="pdf-frame" id="pdfFrame" title="PDF プレビュー"></iframe>
+            </div>
+        </div>
+
         <footer>
             <p>⚠️ このツールはブラウザ上で動作し、ファイルはサーバーにアップロードされません</p>
-            <p class="small-text">ZIP形式対応 | テキスト/ログ閲覧 (.gz 対応) | プライバシー保護</p>
+            <p class="small-text">ZIP形式対応 | テキスト/ログ・PDF 閲覧 (.gz 対応) | プライバシー保護</p>
         </footer>
     </div>
 

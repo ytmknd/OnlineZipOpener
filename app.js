@@ -328,7 +328,7 @@ function createFileItem(file, index) {
             </div>
         </div>
         <div class="file-actions">
-            ${file.kind !== 'binary' ? `<button class="btn-view" onclick="openViewer(${index})">表示</button>` : ''}
+            ${file.kind !== 'binary' ? `<button class="btn-view" onclick="openFile(${index})">表示</button>` : ''}
             <button class="btn-download" onclick="downloadFile(${index})">ダウンロード</button>
         </div>
     `;

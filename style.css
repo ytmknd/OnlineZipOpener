@@ -426,6 +426,30 @@ main {
     background: rgba(255, 255, 255, 0.35);
 }
 
+.viewer-header-btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 6px;
+    font-size: 0.9em;
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.viewer-header-btn:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.pdf-frame {
+    flex: 1;
+    width: 100%;
+    border: none;
+    background: #525659;
+}
+
 .viewer-toolbar {
     display: flex;
     flex-wrap: wrap;
